@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts English - Magical Teaching Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --hogwarts-dark: #1A1A2E;
+            --hogwarts-gold: #D4AF37;
+            --hogwarts-red: #740001;
+            --hogwarts-blue: #0E1A40;
+            --parchment: #F5EEDC;
+            --parchment-dark: #E8D8C3;
+            --gryffindor: #AE0001;
+            --slytherin: #2A623D;
+            --ravenclaw: #222F5B;
+            --hufflepuff: #FFDB00;
+        }
+
+        body {
+            font-family: 'Cormorant', serif;
+            line-height: 1.6;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(26, 26, 46, 0.8) 0%, rgba(10, 10, 20, 0.9) 70%),
+                url('https://images.unsplash.com/photo-1512070679279-8988d32161be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--parchment);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1512070679279-8988d32161be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        /* Шапка в стиле Хогвартса */
+        header {
+            background: linear-gradient(to bottom, var(--hogwarts-dark), var(--hogwarts-blue));
+            color: var(--hogwarts-gold);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--hogwarts-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1512070679279-8988d32161be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 i {
+            color: var(--hogwarts-gold);
+            margin-right: 15px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        header p {
+            font-style: italic;
+            margin-top: 0.5rem;
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .hogwarts-crest {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Hogwarts_Crest_1.png/800px-Hogwarts_Crest_1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 5px var(--hogwarts-gold));
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        /* Полка */
+        .shelf {
+            background: linear-gradient(to bottom, #5D2906, #8B4513, #5D2906);
+            height: 35px;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+            position: relative;
+            border-bottom: 2px solid var(--hogwarts-gold);
+        }
+
+        .shelf::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(to bottom, #3D1D03, #5D2906);
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Сетка книг */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        /* Карточка книги */
+        .book-card {
+            background: var(--parchment);
+            border-radius: 8px 20px 20px 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid #D2B48C;
+        }
+
+        .book-card:hover {
+            transform: translateY(-15px) rotate(1deg);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.7), 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .book-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 20px;
+            background: linear-gradient(to right, #5D2906, #8B4513, #5D2906);
+            border-right: 2px solid var(--hogwarts-gold);
+        }
+
+        .book-cover {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .book-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--parchment);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .house-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            z-index: 2;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .gryffindor-badge {
+            background: var(--gryffindor);
+        }
+
+        .slytherin-badge {
+            background: var(--slytherin);
+        }
+
+        .ravenclaw-badge {
+            background: var(--ravenclaw);
+        }
+
+        .hufflepuff-badge {
+            background: var(--hufflepuff);
+            color: #333;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--parchment);
+        }
+
+        .book-description {
+            color: var(--hogwarts-dark);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--hogwarts-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .read-btn {
+            background: linear-gradient(to bottom, var(--hogwarts-blue), var(--hogwarts-dark));
+            color: var(--hogwarts-gold);
+            border: none;
+            padding: 12px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .read-btn:hover {
+            background: linear-gradient(to bottom, var(--hogwarts-dark), var(--hogwarts-blue));
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4), 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .read-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(212, 175, 55, 0) 0%,
+                rgba(212, 175, 55, 0.1) 50%,
+                rgba(212, 175, 55, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+
+        .read-btn:hover::after {
+            transform: rotate(30deg) translate(20px, 20px);
+        }
+
+        /* Модальное окно в стиле магической книги */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .book-modal {
+            background: 
+                radial-gradient(circle at 20% 30%, var(--parchment) 0%, var(--parchment-dark) 100%),
+                url('https://www.transparenttextures.com/patterns/parchment.png');
+            border-radius: 15px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 30px rgba(212, 175, 55, 0.4);
+            border: 8px solid #8B4513;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2rem;
+            color: var(--hogwarts-dark);
+            cursor: pointer;
+            z-index: 1001;
+            background: var(--parchment);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--hogwarts-dark);
+            color: var(--hogwarts-gold);
+        }
+
+        .book-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 992px) {
+            .book-content {
+                flex-direction: row;
+            }
+        }
+
+        /* Левая часть открытой книги - карусель */
+        .book-left {
+            flex: 1;
+            padding: 2.5rem;
+            background: var(--parchment-dark);
+            border-right: 2px dashed #8B4513;
+            position: relative;
+        }
+
+        .book-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/old-paper.png');
+            opacity: 0.3;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            border: 3px solid #8B4513;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(139, 69, 19, 0.7);
+            color: var(--hogwarts-gold);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control:hover {
+            background: rgba(139, 69, 19, 0.9);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .carousel-control.prev {
+            left: 15px;
+        }
+
+        .carousel-control.next {
+            right: 15px;
+        }
+
+        /* Правая часть открытой книги - описание */
+        .book-right {
+            flex: 1;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .book-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/old-paper.png');
+            opacity: 0.2;
+        }
+
+        .modal-book-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--hogwarts-dark);
+            border-bottom: 3px solid var(--hogwarts-gold);
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .modal-book-description {
+            color: var(--hogwarts-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 1.2rem;
+        }
+
+        .features {
+            margin: 2rem 0;
+        }
+
+        .features h3 {
+            color: var(--hogwarts-dark);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-family: 'Cinzel', serif;
+            border-left: 4px solid var(--hogwarts-gold);
+            padding-left: 10px;
+        }
+
+        .features ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 2rem;
+            color: var(--hogwarts-dark);
+        }
+
+        .features li:before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--hogwarts-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .modal-book-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--hogwarts-blue);
+            margin: 2rem 0;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+        }
+
+        .purchase-btn {
+            background: linear-gradient(to bottom, var(--hogwarts-blue), var(--hogwarts-dark));
+            color: var(--hogwarts-gold);
+            border: none;
+            padding: 18px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .purchase-btn:hover {
+            background: linear-gradient(to bottom, var(--hogwarts-dark), var(--hogwarts-blue));
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5), 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .purchase-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(212, 175, 55, 0) 0%,
+                rgba(212, 175, 55, 0.2) 50%,
+                rgba(212, 175, 55, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+
+        .purchase-btn:hover::after {
+            transform: rotate(30deg) translate(30px, 30px);
+        }
+
+        /* Подвал */
+        footer {
+            background: linear-gradient(to top, var(--hogwarts-dark), var(--hogwarts-blue));
+            color: var(--hogwarts-gold);
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+            border-top: 5px solid var(--hogwarts-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1512070679279-8988d32161be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--hogwarts-gold);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+            text-shadow: 0 0 10px var(--hogwarts-gold);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 2rem;
+            }
+            
+            .book-card {
+                height: 400px;
+            }
+            
+            .book-content {
+                flex-direction: column;
+            }
+            
+            .book-left, .book-right {
+                padding: 1.5rem;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hogwarts-crest {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        /* Анимация появления книг */
+        @keyframes bookAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0);
+            }
+        }
+
+        .book-card {
+            animation: bookAppear 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .book-card:nth-child(1) { animation-delay: 0.1s; }
+        .book-card:nth-child(2) { animation-delay: 0.2s; }
+        .book-card:nth-child(3) { animation-delay: 0.3s; }
+        .book-card:nth-child(4) { animation-delay: 0.4s; }
+        .book-card:nth-child(5) { animation-delay: 0.5s; }
+        .book-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Шапка в стиле Хогвартса -->
+    <header>
+        <div class="header-content">
+            <div class="hogwarts-crest"></div>
+            <h1><i class="fas fa-hat-wizard"></i>Hogwarts English</h1>
+            <p>Magical Resources for English Teachers - Where Magic Meets Language</p>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Полка -->
+        <div class="shelf"></div>
+        
+        <!-- Сетка книг - здесь вы добавляете свои разработки -->
+        <div class="books-grid" id="booksGrid">
+            <!-- Книга 1 -->
+            <div class="book-card" data-product-id="1">
+                <div class="book-spine"></div>
+                <div class="house-badge gryffindor-badge">
+                    <i class="fas fa-lion"></i>
+                </div>
+                <div class="book-cover" style="background: linear-gradient(135deg, #740001, #AE0001, #D3A625);">
+                    <h3 class="book-title">Grammar Charms & Spells</h3>
+                </div>
+                <div class="book-info">
+                    <p class="book-description">Master English grammar with these enchanting exercises and activities designed to captivate your students.</p>
+                    <div class="book-price">29 Galleons</div>
+                    <button class="read-btn" onclick="openBook(1)">Reveal Secrets</button>
+                </div>
+            </div>
+
+            <!-- Книга 2 -->
+            <div class="book-card" data-product-id="2">
+                <div class="book-spine"></div>
+                <div class="house-badge ravenclaw-badge">
+                    <i class="fas fa-eagle"></i>
+                </div>
+                <div class="book-cover" style="background: linear-gradient(135deg, #0E1A40, #222F5B, #946B2D);">
+                    <h3 class="book-title">Vocabulary Potions</h3>
+                </div>
+                <div class="book-info">
+                    <p class="book-description">Brew powerful vocabulary lessons that will expand your students' lexical repertoire magically.</p>
+                    <div class="book-price">35 Galleons</div>
+                    <button class="read-btn" onclick="openBook(2)">Reveal Secrets</button>
+                </div>
+            </div>
+
+            <!-- Книга 3 -->
+            <div class="book-card" data-product-id="3">
+                <div class="book-spine"></div>
+                <div class="house-badge slytherin-badge">
+                    <i class="fas fa-snake"></i>
+                </div>
+                <div class="book-cover" style="background: linear-gradient(135deg, #1A472A, #2A623D, #5D5D5D);">
+                    <h3 class="book-title">Speaking Elixirs</h3>
+                </div>
+                <div class="book-info">
+                    <p class="book-description">Concoct engaging speaking activities that will have your students conversing like native wizards.</p>
+                    <div class="book-price">42 Galleons</div>
+                    <button class="read-btn" onclick="openBook(3)">Reveal Secrets</button>
+                </div>
+            </div>
+
+            <!-- Книга 4 -->
+            <div class="book-card" data-product-id="4">
+                <div class="book-spine"></div>
+                <div class="house-badge hufflepuff-badge">
+                    <i class="fas fa-badger"></i>
+                </div>
+                <div class="book-cover" style="background: linear-gradient(135deg, #FFDB00, #ECB939, #372E29);">
+                    <h3 class="book-title">Writing Wizardry</h3>
+                </div>
+                <div class="book-info">
+                    <p class="book-description">Unlock the secrets of compelling writing with these magical prompts and structured activities.</p>
+                    <div class="book-price">38 Galleons</div>
+                    <button class="read-btn" onclick="openBook(4)">Reveal Secrets</button>
+                </div>
+            </div>
+
+            <!-- ДОБАВЛЯЙТЕ СВОИ РАЗРАБОТКИ ЗДЕСЬ -->
+            <!-- Скопируйте блок .book-card и замените:
+                 - data-product-id (уникальный ID)
+                 - house-badge (факультет: gryffindor-badge, ravenclaw-badge, slytherin-badge, hufflepuff-badge)
+                 - стиль background в .book-cover (цвет обложки)
+                 - book-title (название)
+                 - book-description (описание)
+                 - book-price (цену)
+                 - параметр в onclick (должен совпадать с data-product-id) -->
+        </div>
+        
+        <!-- Вторая полка для следующих товаров -->
+        <div class="shelf" style="margin-top: 3rem;"></div>
+    </div>
+
+    <!-- Модальное окно открытой книги -->
+    <div class="modal" id="bookModal">
+        <div class="book-modal">
+            <span class="close-btn" onclick="closeBook()">&times;</span>
+            
+            <div class="book-content">
+                <!-- Левая часть - карусель изображений -->
+                <div class="book-left">
+                    <div class="carousel">
+                        <div class="carousel-inner" id="carouselInner">
+                            <!-- Изображения добавляются через JavaScript -->
+                        </div>
+                        <button class="carousel-control prev" onclick="prevSlide()">&#10094;</button>
+                        <button class="carousel-control next" onclick="nextSlide()">&#10095;</button>
+                    </div>
+                </div>
+
+                <!-- Правая часть - описание товара -->
+                <div class="book-right">
+                    <div>
+                        <h2 class="modal-book-title" id="modalBookTitle"></h2>
+                        <p class="modal-book-description" id="modalBookDescription"></p>
+                        
+                        <div class="features">
+                            <h3>Magical Features:</h3>
+                            <ul id="modalBookFeatures">
+                                <!-- Особенности добавляются через JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="modal-book-price" id="modalBookPrice"></div>
+                        <!-- Замените # в href на свою ссылку для покупки -->
+                        <a href="#" class="purchase-btn" id="modalBuyLink">Acquire This Magic</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="footer-content">
+            <p>Hogwarts English &copy; 2023 - Where Magic Meets Language Teaching</p>
+            <p>Owl Post: hedwig@hogwarts-english.com | The Great Hall, Hogwarts Castle</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные о книгах (ваших разработках) - ЗДЕСЬ ВЫ ДОБАВЛЯЕТЕ ИНФОРМАЦИЮ О СВОИХ РАЗРАБОТКАХ
+        const books = {
+            1: {
+                title: "Grammar Charms & Spells",
+                description: "Master English grammar with these enchanting exercises and activities designed to captivate your students. This comprehensive collection includes interactive worksheets, engaging games, and assessment tools that make learning grammar a magical experience. Perfect for middle and high school students.",
+                price: "29 Galleons",
+                images: [
+                    "https://avatars.mds.yandex.net/i?id=a6b675738fa766c8b84d9c8c5915b69c3fcb37ba-3675767-images-thumbs&n=13",
+                    "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                features: [
+                    "20+ interactive grammar activities",
+                    "Differentiated worksheets for various levels",
+                    "Grammar games that students love",
+                    "Assessment tools with answer keys",
+                    "Digital and printable formats",
+                    "Aligned with Common Core standards"
+                ],
+                buyLink: "#" // Замените на свою ссылку
+            },
+            2: {
+                title: "Vocabulary Potions",
+                description: "Brew powerful vocabulary lessons that will expand your students' lexical repertoire magically. This resource includes word lists, contextual activities, mnemonics, and engaging games to help students master new vocabulary. Designed for grades 6-12 with adaptable materials for different proficiency levels.",
+                price: "35 Galleons",
+                images: [
+                    "https://avatars.mds.yandex.net/i?id=07e2125cd4b268c5baf07f63c5b318c0_l-5233259-images-thumbs&n=13",
+                    "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                features: [
+                    "500+ essential vocabulary words",
+                    "Contextual learning activities",
+                    "Memory aids and mnemonics",
+                    "Interactive vocabulary games",
+                    "Progress tracking sheets",
+                    "Adaptable for different levels"
+                ],
+                buyLink: "#" // Замените на свою ссылку
+            },
+            3: {
+                title: "Speaking Elixirs",
+                description: "Concoct engaging speaking activities that will have your students conversing like native wizards. This collection includes conversation prompts, role-plays, debates, and presentation activities designed to build confidence and fluency in English speaking. Suitable for teens and adults at intermediate to advanced levels.",
+                price: "42 Galleons",
+                images: [
+                    "https://avatars.mds.yandex.net/i?id=5ca4e3e3037d106afdfda424dc4211e0f138e81b-5583556-images-thumbs&n=13",
+                    "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                features: [
+                    "100+ conversation starters",
+                    "Role-play scenarios for real-life situations",
+                    "Debate topics with structured formats",
+                    "Presentation skills activities",
+                    "Pronunciation practice exercises",
+                    "Fluency-building games"
+                ],
+                buyLink: "#" // Замените на свою ссылку
+            },
+            4: {
+                title: "Writing Wizardry",
+                description: "Unlock the secrets of compelling writing with these magical prompts and structured activities. This resource covers various writing genres including narratives, essays, reports, and creative writing. Includes step-by-step guides, rubrics, and examples to help students become confident writers.",
+                price: "38 Galleons",
+                images: [
+                    "https://i.pinimg.com/originals/84/11/95/841195a2b6b1b556e6a8c4c361df0c1e.jpg",
+                    "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                ],
+                features: [
+                    "50+ engaging writing prompts",
+                    "Step-by-step writing guides",
+                    "Examples of excellent writing",
+                    "Editing and revision checklists",
+                    "Rubrics for assessment",
+                    "Creative writing activities"
+                ],
+                buyLink: "#" // Замените на свою ссылку
+            }
+            // ДОБАВЛЯЙТЕ НОВЫЕ РАЗРАБОТКИ ЗДЕСЬ
+            // 5: {
+            //     title: "Your Product Name",
+            //     description: "Your product description",
+            //     price: "XX Galleons",
+            //     images: [
+            //         "path/to/your/image1.jpg",
+            //         "path/to/your/image2.jpg"
+            //     ],
+            //     features: [
+            //         "Feature 1",
+            //         "Feature 2",
+            //         "Feature 3"
+            //     ],
+            //     buyLink: "your-purchase-link"
+            // }
+        };
+
+        let currentBookId = null;
+        let currentSlide = 0;
+
+        // Открытие книги (модального окна)
+        function openBook(bookId) {
+            currentBookId = bookId;
+            currentSlide = 0;
+            const book = books[bookId];
+            
+            if (book) {
+                // Заполняем информацию о книге
+                document.getElementById('modalBookTitle').textContent = book.title;
+                document.getElementById('modalBookDescription').textContent = book.description;
+                document.getElementById('modalBookPrice').textContent = book.price;
+                document.getElementById('modalBuyLink').href = book.buyLink;
+                
+                // Заполняем особенности
+                const featuresList = document.getElementById('modalBookFeatures');
+                featuresList.innerHTML = '';
+                book.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                // Создаем карусель изображений
+                const carouselInner = document.getElementById('carouselInner');
+                carouselInner.innerHTML = '';
+                book.images.forEach((image, index) => {
+                    const carouselItem = document.createElement('div');
+                    carouselItem.className = 'carousel-item';
+                    carouselItem.innerHTML = `<img src="${image}" alt="${book.title} - Image ${index + 1}">`;
+                    carouselInner.appendChild(carouselItem);
+                });
+                
+                // Показываем модальное окно
+                document.getElementById('bookModal').style.display = 'flex';
+                updateCarousel();
+            }
+        }
+
+        // Закрытие книги
+        function closeBook() {
+            document.getElementById('bookModal').style.display = 'none';
+        }
+
+        // Переключение слайдов карусели
+        function nextSlide() {
+            const book = books[currentBookId];
+            if (book) {
+                currentSlide = (currentSlide + 1) % book.images.length;
+                updateCarousel();
+            }
+        }
+
+        function prevSlide() {
+            const book = books[currentBookId];
+            if (book) {
+                currentSlide = (currentSlide - 1 + book.images.length) % book.images.length;
+                updateCarousel();
+            }
+        }
+
+        // Обновление позиции карусели
+        function updateCarousel() {
+            const carouselInner = document.getElementById('carouselInner');
+            carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookModal');
+            if (event.target === modal) {
+                closeBook();
+            }
+        }
+    </script>
+</body>
+</html>
